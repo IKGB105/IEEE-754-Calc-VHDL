@@ -2,6 +2,8 @@
 
 A collection of VHDL modules for IEEE 754 single-precision (32-bit) floating-point conversion, arithmetic operations, and supporting logic. This project includes testbenches for simulation and verification of each module.
 
+![GTKWave view of b2f_tb.vcd — the b2f module doubling val_a each clock to build the binary fraction](images/gtkwave-b2f-waveform.png)
+
 ## Features
 
 - IEEE 754 floating-point conversion modules
@@ -134,31 +136,31 @@ Conceptual example:
 If you use GHDL, a reasonable compilation sequence is:
 
 ```sh
-ghdl -a clz.vhd
-ghdl -a b2f.vhd
-ghdl -a IEEE.vhd
-ghdl -a "IEEE Conv.vhd"
-ghdl -a suma.vhd
-ghdl -a b2f_tb.vhd
-ghdl -a "IEEE Conv_tb.vhd"
-ghdl -a tb.vhd
-ghdl -a tb2.vhd
+ghdl -a --std=08 clz.vhd
+ghdl -a --std=08 b2f.vhd
+ghdl -a --std=08 IEEE.vhd
+ghdl -a --std=08 "IEEE Conv.vhd"
+ghdl -a --std=08 suma.vhd
+ghdl -a --std=08 b2f_tb.vhd
+ghdl -a --std=08 "IEEE Conv_tb.vhd"
+ghdl -a --std=08 tb.vhd
+ghdl -a --std=08 tb2.vhd
 ```
 
 To run a testbench:
 
 ```sh
-ghdl -e b2f_tb
-ghdl -r b2f_tb --vcd=b2f_tb.vcd
+ghdl -e --std=08 b2f_tb
+ghdl -r --std=08 b2f_tb --vcd=b2f_tb.vcd
 
-ghdl -e IEEEConv_tb
-ghdl -r IEEEConv_tb --vcd=ieeeconv_tb.vcd
+ghdl -e --std=08 IEEEConv_tb
+ghdl -r --std=08 IEEEConv_tb --vcd=ieeeconv_tb.vcd
 
-ghdl -e FloatingPoint_tb
-ghdl -r FloatingPoint_tb --vcd=floatingpoint_tb.vcd
+ghdl -e --std=08 FloatingPoint_tb
+ghdl -r --std=08 FloatingPoint_tb --vcd=floatingpoint_tb.vcd
 
-ghdl -e tb_FloatingPoint
-ghdl -r tb_FloatingPoint --vcd=tb2.vcd.vcd
+ghdl -e --std=08 tb_FloatingPoint
+ghdl -r --std=08 tb_FloatingPoint --vcd=tb2.vcd.vcd
 ```
 
 In ModelSim or Questa, it is recommended to compile in the same order and then run each testbench separately.
